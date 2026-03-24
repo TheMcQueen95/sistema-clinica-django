@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block contenido %}
+
+<div class="container mt-4">
+    <h2>Editar Usuario</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Usuario:</label>
+            <input type="text" name="username" value="{{ usuario.username }}" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ usuario.email }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Rol:</label>
+            <select name="rol" class="form-control">
+                {% for r in roles %}
+                <option value="{{ r.id }}" {% if r.id == usuario.perfil.rol.id %}selected{% endif %}>
+                    {{ r.nombre }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button class="btn btn-warning" type="submit">Guardar</button>
+    </form>
+</div>
+
+{% endblock %}

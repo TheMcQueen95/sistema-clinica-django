@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block contenido %}
+
+<div class="container mt-4">
+    <h2>Crear Reserva Médica</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- MÉDICO -->
+        <div class="mb-3">
+            <label for="medico">Médico:</label>
+            <select name="medico" id="medico" class="form-control" required>
+                <option value="">Seleccione médico</option>
+                {% for m in medicos %}
+                <option value="{{ m.id }}">{{ m.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- ESPECIALIDAD -->
+        <div class="mb-3">
+            <label for="especialidad">Especialidad:</label>
+            <select name="especialidad" id="especialidad" class="form-control" required>
+                <option value="">Seleccione una especialidad</option>
+                {% for valor, texto in especialidades %}
+                <option value="{{ valor }}">{{ texto }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- FECHA -->
+        <div class="mb-3">
+            <label for="fecha">Fecha:</label>
+            <input 
+                type="date" 
+                name="fecha" 
+                id="fecha" 
+                class="form-control" 
+                required
+                min="{{ hoy }}"
+            >
+        </div>
+
+        <!-- HORA -->
+        <div class="mb-3">
+            <label for="hora">Hora:</label>
+            <input 
+                type="time" 
+                name="hora" 
+                id="hora" 
+                class="form-control" 
+                required
+                min="08:00"
+                max="18:00"
+            >
+            <small class="text-muted">Horario permitido: 08:00 a 18:00</small>
+        </div>
+
+        <button class="btn btn-success mt-2" type="submit">Crear Reserva</button>
+    </form>
+</div>
+
+<!-- Script para bloquear fechas pasadas -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const hoy = new Date().toISOString().split("T")[0];
+        document.getElementById("fecha").setAttribute("min", hoy);
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <title>{% block titulo %}Sistema Médico{% endblock %}</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container-fluid">
+
+            <!-- BOTÓN INICIO SEGÚN ROL -->
+            {% if user.is_authenticated %}
+                {% if user.perfil.rol.nombre == 'Administrador' %}
+                    <a class="navbar-brand fw-bold text-warning" href="{% url 'admin_inicio' %}">
+                        Inicio Admin
+                    </a>
+                {% elif user.perfil.rol.nombre == 'Medico' %}
+                    <a class="navbar-brand fw-bold text-warning" href="{% url 'medico_inicio' %}">
+                        Inicio Médico
+                    </a>
+                {% else %}
+                    <a class="navbar-brand fw-bold text-warning" href="{% url 'paciente_inicio' %}">
+                        Inicio Paciente
+                    </a>
+                {% endif %}
+            {% else %}
+                <a class="navbar-brand fw-bold text-warning" href="{% url 'login' %}">
+                    Ingresar
+                </a>
+            {% endif %}
+
+            <!-- Botón colapsable -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- MENÚ -->
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+                    {% if user.is_authenticated %}
+
+                        {% if user.perfil.rol.nombre == 'Administrador' %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'usuarios_listar' %}">Usuarios</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'reserva_listar' %}">Reservas</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'bitacora_listar' %}">Bitácora</a>
+                            </li>
+
+
+                        {% elif user.perfil.rol.nombre == 'Medico' %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'reserva_listar' %}">Mis Citas</a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'reserva_crear' %}">Nueva Reserva</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'reserva_listar' %}">Mis Reservas</a>
+                            </li>
+                        {% endif %}
+
+                        <li class="nav-item">
+                            <a class="nav-link text-danger" href="{% url 'logout' %}">Cerrar Sesión</a>
+                        </li>
+
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Login</a>
+                        </li>
+                    {% endif %}
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- MENSAJES (base.html) -->
+        <div class="container mt-3">
+            {% if messages %}
+            {% for m in messages %}
+            <div class="alert alert-{{ m.tags }} alert-dismissible fade show" role="alert">
+                {{ m }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+        </div>
+
+    <!-- CONTENIDO -->
+    <div class="container mt-4">
+        {% block contenido %}{% endblock %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center py-3 fixed-bottom">
+
+    <p class="m-0">© 2025 - Sistema de Gestión de Reservas Clinica Curico</p>
+</footer>
+
+</html>

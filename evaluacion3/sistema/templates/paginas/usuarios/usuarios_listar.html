@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block contenido %}
+
+<div class="container mt-4">
+
+    <h2>Listado de Usuarios</h2>
+
+<!-- BOTÓN CREAR Y FILTROS -->
+<div class="d-flex flex-wrap justify-content-between mb-3">
+
+    <a href="{% url 'usuarios_crear' %}" class="btn btn-primary mb-2">
+        Crear Usuario
+    </a>
+
+    <form method="GET" class="row g-2">
+
+        <!-- Buscar -->
+        <div class="col-md-4">
+            <input type="search" name="buscar" class="form-control" placeholder="Buscar usuario o email">
+        </div>
+
+        <!-- Rol -->
+        <div class="col-md-3">
+            <select name="rol" class="form-select">
+                <option value="">Todos los roles</option>
+                {% for r in roles %}
+                    <option value="{{ r.id }}" {% if f_rol == r.id|stringformat:"s" %}selected{% endif %}>
+                        {{ r.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Orden -->
+        <div class="col-md-3">
+            <select name="orden" class="form-select">
+                <option value="">Ordenar por...</option>
+                <option value="username_asc"  {% if f_orden == "username_asc" %}selected{% endif %}>Usuario ↑</option>
+                <option value="username_desc" {% if f_orden == "username_desc" %}selected{% endif %}>Usuario ↓</option>
+                <option value="email_asc"     {% if f_orden == "email_asc" %}selected{% endif %}>Email ↑</option>
+                <option value="email_desc"    {% if f_orden == "email_desc" %}selected{% endif %}>Email ↓</option>
+                <option value="rol_asc"       {% if f_orden == "rol_asc" %}selected{% endif %}>Rol ↑</option>
+                <option value="rol_desc"      {% if f_orden == "rol_desc" %}selected{% endif %}>Rol ↓</option>
+            </select>
+        </div>
+
+        <!-- Botón -->
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-secondary">Aplicar</button>
+        </div>
+
+    </form>
+</div>
+
+
+    <table class="table table-striped table-hover shadow-sm rounded">
+
+        <thead>
+    <tr>
+
+        <th>
+            <a href="?orden={% if f_orden == 'id_asc' %}id_desc{% else %}id_asc{% endif %}">
+                ID
+            </a>
+        </th>
+
+        <th>
+            <a href="?orden={% if f_orden == 'username_asc' %}username_desc{% else %}username_asc{% endif %}">
+                Usuario
+            </a>
+        </th>
+
+        <th>
+            <a href="?orden={% if f_orden == 'email_asc' %}email_desc{% else %}email_asc{% endif %}">
+                Email
+            </a>
+        </th>
+
+        <th>
+            <a href="?orden={% if f_orden == 'rol_asc' %}rol_desc{% else %}rol_asc{% endif %}">
+                Rol
+            </a>
+        </th>
+
+        <th>Acciones</th>
+
+    </tr>
+</thead>
+
+
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.username }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.perfil.rol.nombre }}</td>
+                <td>
+                    <a href="{% url 'usuarios_editar' u.id %}" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="{% url 'usuarios_eliminar' u.id %}"
+   class="btn btn-danger btn-sm"
+   onclick="return confirm('¿Seguro que deseas eliminar este usuario?');">
+   Eliminar
+</a>
+
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

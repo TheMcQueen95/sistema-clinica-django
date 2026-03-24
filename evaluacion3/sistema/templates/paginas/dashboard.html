@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}Dashboard{% endblock %}
+
+{% block contenido %}
+
+<h2 class="text-center mb-4">Panel de Control</h2>
+
+<!-- MÉTRICAS -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6">
+        <div class="card shadow-sm text-center p-3">
+            <h6>Total de Reservas</h6>
+            <h2 class="text-primary">{{ total_reservas }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm text-center p-3">
+            <h6>Promedio Diario</h6>
+            <h2 class="text-success">{{ promedio_dia }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<div class="row g-4 mb-4">
+
+    <!-- Reservas por estado -->
+    <div class="col-md-6">
+        <div class="card shadow-sm p-3 h-100">
+            <h5 class="mb-3">Reservas por Estado</h5>
+            <ul class="list-group">
+                {% for item in reservas_por_estado %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ item.estado }}</span>
+                    <span class="badge bg-primary">{{ item.total }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Médicos con más citas -->
+    <div class="col-md-6">
+        <div class="card shadow-sm p-3 h-100">
+            <h5 class="mb-3">Médicos con Más Citas</h5>
+            <ul class="list-group">
+                {% for m in medicos_citas %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ m.username }}</span>
+                    <span class="badge bg-success">{{ m.total }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<div class="text-center mt-4">
+    <a href="{% url 'reserva_listar' %}" class="btn btn-primary btn-lg">
+        Ver todas las reservas
+    </a>
+</div>
+
+{% endblock %}

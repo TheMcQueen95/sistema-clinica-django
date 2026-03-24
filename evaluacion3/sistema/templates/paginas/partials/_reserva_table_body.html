@@ -1,0 +1,52 @@
+{% for r in reservas %}
+<tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.paciente.username }}</td>
+    <td>{{ r.medico.username }}</td>
+    <td>{{ r.especialidad }}</td>
+    <td>{{ r.fecha }}</td>
+    <td>{{ r.hora }}</td>
+
+    <td>
+        <span class="badge 
+            {% if r.estado == 'Pendiente' %}bg-secondary
+            {% elif r.estado == 'Confirmada' %}bg-primary
+            {% elif r.estado == 'En atención' %}bg-warning text-dark
+            {% elif r.estado == 'Completada' %}bg-success
+            {% elif r.estado == 'Cancelada' %}bg-danger
+            {% endif %}">
+            {{ r.estado }}
+        </span>
+    </td>
+
+    <td>
+        <a href="{% url 'reserva_editar' r.id %}" class="btn btn-warning btn-sm">Editar</a>
+
+        {% if r.estado == "Cancelada" %}
+            <a href="{% url 'reserva_eliminar' r.id %}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('¿Seguro que deseas eliminar esta reserva cancelada?');">
+               Eliminar
+            </a>
+        {% else %}
+            {% if user.is_authenticated %}
+                {% if user.perfil.rol.nombre == 'Administrador' %}
+                    <a href="{% url 'reserva_cancelar' r.id %}"
+                       class="btn btn-secondary btn-sm"
+                       onclick="return confirm('¿Seguro que deseas cancelar esta reserva?');">
+                        Cancelar
+                    </a>
+                {% elif user.perfil.rol.nombre == 'Paciente' and r.paciente == user %}
+                    <a href="{% url 'reserva_cancelar' r.id %}"
+                       class="btn btn-secondary btn-sm"
+                       onclick="return confirm('¿Seguro que deseas cancelar esta reserva?');">
+                        Cancelar
+                    </a>
+                {% endif %}
+            {% endif %}
+        {% endif %}
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="8" class="text-center py-3">No hay reservas</td></tr>
+{% endfor %}

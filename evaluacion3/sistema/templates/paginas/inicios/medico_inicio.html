@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block titulo %}Panel Médico{% endblock %}
+
+{% block contenido %}
+
+<div class="container mt-5">
+
+    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+        <div class="container-fluid py-4 text-center">
+
+            <h1 class="display-6 fw-bold text-dark">
+                Bienvenido Médico {{ user.username }}
+            </h1>
+
+            <p class="col-md-8 mx-auto fs-5 text-muted mt-3">
+                Aquí puedes ver y gestionar tus citas asignadas para el día y futuras reservas.
+            </p>
+
+            <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+                <a href="{% url 'reserva_listar' %}" class="btn btn-primary btn-lg shadow-sm">
+                    <i class="bi bi-calendar-event"></i> Mis Citas
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block contenido %}
+
+<div class="container mt-4">
+    <h2>Editar Reserva #{{ reserva.id }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- ===============================
+             CAMPOS EDITABLES POR PACIENTE / ADMIN
+        ================================ -->
+        {% if rol == 'Paciente' or rol == 'Administrador' %}
+
+        <!-- MÉDICO -->
+        <div class="mb-3">
+            <label for="medico">Médico:</label>
+            <select name="medico" id="medico" class="form-control" required>
+                {% for m in medicos %}
+                    <option value="{{ m.id }}" {% if m.id == reserva.medico.id %}selected{% endif %}>
+                        {{ m.username }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- ESPECIALIDAD -->
+        <div class="mb-3">
+            <label for="especialidad">Especialidad:</label>
+            <select name="especialidad" id="especialidad" class="form-control" required>
+                {% for valor, texto in especialidades %}
+                    <option value="{{ valor }}" {% if reserva.especialidad == valor %}selected{% endif %}>
+                        {{ texto }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- FECHA -->
+        <div class="mb-3">
+            <label for="fecha">Fecha:</label>
+            <input 
+                type="date" 
+                name="fecha" 
+                id="fecha" 
+                class="form-control"
+                value="{{ reserva.fecha|date:'Y-m-d' }}"
+                min="{{ hoy }}"
+                required
+            >
+        </div>
+
+        <!-- HORA -->
+        <div class="mb-3">
+            <label for="hora">Hora:</label>
+            <input 
+                type="time" 
+                name="hora" 
+                id="hora" 
+                class="form-control"
+                value="{{ reserva.hora|time:'H:i' }}"
+                min="08:00"
+                max="18:00"
+                required
+            >
+        </div>
+
+        {% endif %}
+
+        <!-- ===============================
+             ESTADO (solo Médico / Admin)
+        ================================ -->
+        {% if rol == 'Medico' or rol == 'Administrador' %}
+        <div class="mb-3">
+            <label for="estado">Estado:</label>
+            <select name="estado" id="estado" class="form-control" required>
+                {% for valor, texto in reserva.ESTADOS %}
+                    <option value="{{ valor }}" {% if valor == reserva.estado %}selected{% endif %}>
+                        {{ texto }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <!-- BOTÓN -->
+        <button class="btn btn-success mt-2" type="submit">
+            Guardar Cambios
+        </button>
+    </form>
+</div>
+
+{% endblock %}
